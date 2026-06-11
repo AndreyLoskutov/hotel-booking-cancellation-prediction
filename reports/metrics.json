@@ -1,0 +1,91 @@
+{
+  "model": "XGBoost",
+  "threshold": 0.31,
+  "threshold_policy": "Validation-set proxy cost optimization: 5 * FN + 1 * FP",
+  "f1_threshold": 0.59,
+  "val_f1": 0.7508,
+  "val_auc": 0.9219,
+  "val_pr_auc": 0.8456,
+  "val_precision": 0.7556,
+  "val_recall": 0.746,
+  "xgb_best_params": {
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "n_estimators": 300,
+    "subsample": 0.8
+  },
+  "test_f1": 0.6885,
+  "test_auc": 0.9172,
+  "test_pr_auc": 0.8385,
+  "test_precision": 0.5513,
+  "test_recall": 0.9167,
+  "time_based_sensitivity": {
+    "split": "arrival_date chronological 60/20/20",
+    "model": "XGBoost",
+    "policy": "Same selected model and hyperparameters refit on earliest 60%, threshold tuned on next 20%, evaluated on latest 20%.",
+    "train_rows": 15600,
+    "val_rows": 5200,
+    "test_rows": 5200,
+    "train_arrival_range": {
+      "start": "2017-07-01",
+      "end": "2018-07-27"
+    },
+    "val_arrival_range": {
+      "start": "2018-07-27",
+      "end": "2018-10-07"
+    },
+    "test_arrival_range": {
+      "start": "2018-10-07",
+      "end": "2018-12-31"
+    },
+    "f1_threshold": 0.59,
+    "threshold": 0.18,
+    "val_f1": 0.8002,
+    "val_auc": 0.9117,
+    "val_pr_auc": 0.9014,
+    "val_precision": 0.8512,
+    "val_recall": 0.755,
+    "test_f1": 0.6716,
+    "test_auc": 0.8826,
+    "test_pr_auc": 0.7483,
+    "test_precision": 0.6163,
+    "test_recall": 0.7377
+  },
+  "all_candidates": {
+    "LogisticRegression": {
+      "val_f1": 0.681,
+      "val_auc": 0.8627,
+      "val_pr_auc": 0.7121,
+      "val_precision": 0.6259,
+      "val_recall": 0.7466,
+      "f1_threshold": 0.55
+    },
+    "DecisionTree": {
+      "val_f1": 0.721,
+      "val_auc": 0.891,
+      "val_pr_auc": 0.778,
+      "val_precision": 0.7348,
+      "val_recall": 0.7077,
+      "f1_threshold": 0.63
+    },
+    "RandomForest": {
+      "val_f1": 0.7432,
+      "val_auc": 0.9071,
+      "val_pr_auc": 0.8255,
+      "val_precision": 0.7106,
+      "val_recall": 0.7789,
+      "f1_threshold": 0.46
+    },
+    "XGBoost": {
+      "val_f1": 0.7508,
+      "val_auc": 0.9219,
+      "val_pr_auc": 0.8456,
+      "val_precision": 0.7556,
+      "val_recall": 0.746,
+      "f1_threshold": 0.59
+    }
+  },
+  "train_date": "2026-06-02",
+  "segment_error_analysis_artifact": "reports/segment_error_analysis.json"
+}

@@ -1,0 +1,124 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.python-version
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+
+# Notebooks - keep notebooks/ folder, ignore checkpoints inside
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+.envrc
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Data & large files (use Git LFS or download script)
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.bin
+*.pt
+*.onnx
+*.gguf
+data/raw/
+data/processed/
+data/external/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models
+models/*.joblib
+models/*.pkl
+models/*.h5
+!models/.gitkeep
+# Commit the canonical app model artifact; keep ad-hoc binary models ignored.
+!models/cancellation_model.joblib
+
+# Logs
+logs/
+*.log
+mlruns/
+
+# Local release-cleanup quarantine
+archive/generated_cache/
+archive/local_data/
+archive/**/*.pyc
+
+# Tool caches / coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.coverage
+coverage.xml
+htmlcov/
+
+# OS
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/config.toml
+
+# Generated reports.
+# Keep selected reviewer-facing figures used in README; ignore the rest.
+reports/figures/*.png
+reports/figures/*.jpg
+!reports/figures/threshold_optimization.png
+!reports/figures/revenue_simulation.png
+
+# Refactor / archive prefixes - never commit
+_TO_DELETE_*
+_DEPRECATED_*
+_ARCHIVE_*
+
+# Internal working documents - not for public repo
+REFACTOR_PROMPT.md
+
+# NOTE: if any of the above were previously committed, run:
+#   git rm --cached _TO_DELETE_INNHotelsGroup.csv
+#   git rm --cached "_ARCHIVE_Project_SLC_DSBA_INNHotels_FullCode_Loskutov.ipynb"
+#   git rm --cached -r "_TO_DELETE_.ipynb_checkpoints/"
+#   git rm --cached data/raw/INNHotelsGroup.csv
+#   git rm --cached REFACTOR_PROMPT.md
+# before your next push to stop tracking those files.

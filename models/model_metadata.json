@@ -1,0 +1,92 @@
+{
+  "project": "hotel-booking-cancellation-prediction",
+  "app_framework": "Streamlit",
+  "primary_deployment_target": "Docker",
+  "repository_url": "https://github.com/andreyloskutov/hotel-booking-cancellation-prediction",
+  "hosted_demo_url": "https://huggingface.co/spaces/andreyloskutov/hotel-booking-cancellation-risk",
+  "app_entry_point": "app/streamlit_app.py",
+  "launch_command": "streamlit run app/streamlit_app.py",
+  "model_artifact": "models/cancellation_model.joblib",
+  "metrics_artifact": "reports/metrics.json",
+  "segment_error_analysis_artifact": "reports/segment_error_analysis.json",
+  "model_type": "XGBoost classifier wrapped in an sklearn Pipeline",
+  "target": "booking_status",
+  "positive_class": "Canceled",
+  "negative_class": "Not_Canceled",
+  "training_rows_after_deduplication": 26000,
+  "raw_rows": 36275,
+  "duplicate_rows_removed": 10275,
+  "duplicate_drop_rate": 0.2833,
+  "deduplication_policy": "Drop Booking_ID first, then remove exact duplicate rows across all remaining feature and target columns.",
+  "raw_columns": 19,
+  "clean_columns": 18,
+  "data_period": "2017-2018",
+  "split": "60/20/20 stratified",
+  "f1_threshold": 0.59,
+  "decision_threshold": 0.31,
+  "threshold_policy": "Validation-set proxy cost optimization: 5 * FN + 1 * FP",
+  "validation_metrics": {
+    "roc_auc": 0.9219,
+    "pr_auc": 0.8456,
+    "f1": 0.7508,
+    "precision": 0.7556,
+    "recall": 0.746
+  },
+  "test_metrics": {
+    "roc_auc": 0.9172,
+    "pr_auc": 0.8385,
+    "f1": 0.6885,
+    "precision": 0.5513,
+    "recall": 0.9167,
+    "accuracy": 0.76
+  },
+  "time_based_sensitivity": {
+    "split": "arrival_date chronological 60/20/20",
+    "model": "XGBoost",
+    "policy": "Same selected model and hyperparameters refit on earliest 60%, threshold tuned on next 20%, evaluated on latest 20%.",
+    "train_rows": 15600,
+    "val_rows": 5200,
+    "test_rows": 5200,
+    "train_arrival_range": {
+      "start": "2017-07-01",
+      "end": "2018-07-27"
+    },
+    "val_arrival_range": {
+      "start": "2018-07-27",
+      "end": "2018-10-07"
+    },
+    "test_arrival_range": {
+      "start": "2018-10-07",
+      "end": "2018-12-31"
+    },
+    "f1_threshold": 0.59,
+    "threshold": 0.18,
+    "val_f1": 0.8002,
+    "val_auc": 0.9117,
+    "val_pr_auc": 0.9014,
+    "val_precision": 0.8512,
+    "val_recall": 0.755,
+    "test_f1": 0.6716,
+    "test_auc": 0.8826,
+    "test_pr_auc": 0.7483,
+    "test_precision": 0.6163,
+    "test_recall": 0.7377
+  },
+  "risk_tiers": {
+    "low": "p < 0.35",
+    "medium": "0.35 <= p < 0.65",
+    "high": "p >= 0.65"
+  },
+  "feature_source": "src/config.py::ALL_FEATURES",
+  "rerun_date": "2026-06-02",
+  "notes": [
+    "The app loads the saved model artifact and does not retrain at startup.",
+    "The app supports single-booking scoring, CSV batch scoring, and an illustrative revenue impact simulator.",
+    "The canonical model artifact is explicitly unignored in .gitignore while ad-hoc binary model artifacts remain ignored.",
+    "The notebook and training script include a time-based sensitivity check in addition to the primary stratified random split.",
+    "Hosted demo URL: https://huggingface.co/spaces/andreyloskutov/hotel-booking-cancellation-risk.",
+    "Deduplication removes 10,275 exact copies after dropping Booking_ID, equal to 28.3% of raw rows.",
+    "Dataset source: Kaggle INN Hotels Group, https://www.kaggle.com/datasets/mariyamalshatta/inn-hotels-group.",
+    "Dataset license: CC0: Public Domain, as listed on the Kaggle data card."
+  ]
+}

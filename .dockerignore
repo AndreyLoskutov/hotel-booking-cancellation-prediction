@@ -1,0 +1,46 @@
+# Version control
+.git/
+.github/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data - never bake raw data into the image
+data/
+
+# Notebooks - not needed at runtime
+notebooks/
+
+# Generated figures are reproducible via make evaluate
+reports/figures/
+
+# Screenshots - README assets only
+screenshots/
+
+# Tests - not needed in the image
+tests/
+
+# Dev tools config
+pyproject.toml
+Makefile
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
